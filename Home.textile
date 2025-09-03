@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guía de Configuración y Evidencia de Pruebas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    .code-block {
+      background-color: #1E293B;
+      color: #E2E8F0;
+      padding: 1rem;
+      border-radius: 0.5rem;
+      font-family: 'Courier New', Courier, monospace;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+    .prose {
+      max-width: 80ch;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+<div class="container mx-auto max-w-4xl p-6 sm:p-10 bg-white rounded-lg shadow-lg my-10">
+
+  <header class="text-center pb-8 border-b mb-8">
+    <h1 class="text-4xl font-bold text-gray-900 mb-2">🚀 Guía de Configuración y Evidencia de Pruebas</h1>
+    <p class="text-lg text-gray-600 italic">
+      Bienvenido a la guía de configuración y validación para el sistema de microservicios de empleados.
+    </p>
+  </header>
+
+  <main>
+    <!-- SECCIÓN 1: GUÍA DE CONFIGURACIÓN -->
+    <section class="mb-12">
+      <h2 class="text-3xl font-semibold text-gray-800 border-b-2 border-blue-500 pb-2 mb-6">1. Guía Rápida de Configuración (Docker)</h2>
+      <p class="mb-6 text-gray-700">
+        La forma más recomendada para levantar el entorno es utilizando <strong class="text-blue-600">Docker Compose</strong>, que orquesta la construcción y ejecución de los microservicios.
+      </p>
+
+      <div class="space-y-8">
+        <div>
+          <h3 class="text-xl font-semibold text-gray-800 mb-2">Paso 1: Clonar el Repositorio</h3>
+          <p class="text-gray-700">Asegúrate de tener una copia local del código fuente.</p>
+        </div>
+
+        <div>
+          <h3 class="text-xl font-semibold text-gray-800 mb-2">Paso 2: Construir y Ejecutar los Contenedores</h3>
+          <p class="text-gray-700 mb-4">Desde el directorio raíz del proyecto, ejecuta el siguiente comando. Este comando construirá las imágenes de Docker para cada servicio y luego iniciará los contenedores.</p>
+          <div class="code-block">docker-compose up --build</div>
+          <p class="text-sm text-gray-600 mt-4 italic">*Ejecución del comando `docker-compose`.*</p>
+          <img src="https://github.com/CABELLO999/test/blob/2aa5a7220606753f249563ec9c0267918fdc0698/img/dockerCompose.png" alt="Ejecución de Docker Compose" class="mt-4 rounded-lg shadow-md border">
+        </div>
+
+        <div>
+          <h3 class="text-xl font-semibold text-gray-800 mb-2">Paso 3: Verificar los Contenedores</h3>
+          <p class="text-gray-700 mb-4">Abre Docker Desktop o ejecuta `docker ps` en tu terminal para confirmar que los contenedores `employee-service` y `api-gateway` se están ejecutando correctamente.</p>
+          <p class="text-sm text-gray-600 mt-2 italic">*Contenedores en funcionamiento en Docker Desktop.*</p>
+          <img src="https://github.com/CABELLO999/test/blob/2aa5a7220606753f249563ec9c0267918fdc0698/img/dockerDesktop.png" alt="Contenedores en Docker Desktop" class="mt-4 rounded-lg shadow-md border">
+        </div>
+
+        <div>
+          <h3 class="text-xl font-semibold text-gray-800 mb-2">Paso 4 & 5: Acceso y Credenciales</h3>
+          <p class="text-gray-700 mb-4">Una vez que los contenedores estén en funcionamiento, puedes acceder a los servicios utilizando las siguientes credenciales:</p>
+          <div class="overflow-x-auto">
+            <table class="min-w-full bg-white border rounded-lg">
+              <thead class="bg-gray-200">
+              <tr>
+                <th class="py-2 px-4 border-b text-left">Servicio</th>
+                <th class="py-2 px-4 border-b text-left">URL</th>
+                <th class="py-2 px-4 border-b text-left">Usuario</th>
+                <th class="py-2 px-4 border-b text-left">Contraseña</th>
+              </tr>
+              </thead>
+              <tbody>
+              <tr class="hover:bg-gray-50">
+                <td class="py-2 px-4 border-b font-medium">GATEWAY (Recomendado)</td>
+                <td class="py-2 px-4 border-b"><code>http://localhost:8081/employees</code></td>
+                <td class="py-2 px-4 border-b"><code>user</code></td>
+                <td class="py-2 px-4 border-b"><code>password</code></td>
+              </tr>
+              <tr class="hover:bg-gray-50">
+                <td class="py-2 px-4 border-b font-medium">employee-service (Directo)</td>
+                <td class="py-2 px-4 border-b"><code>http://localhost:8080/employees</code></td>
+                <td class="py-2 px-4 border-b"><code>user</code></td>
+                <td class="py-2 px-4 border-b"><code>password</code></td>
+              </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-sm text-gray-600 mt-4 italic">*Ventana de autenticación básica al acceder a un endpoint protegido.*</p>
+          <img src="https://github.com/CABELLO999/test/blob/2aa5a7220606753f249563ec9c0267918fdc0698/img/autentificacionBasic.png" alt="Ventana de autenticación básica" class="mt-4 rounded-lg shadow-md border">
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: EVIDENCIA DE PRUEBAS -->
+    <section>
+      <h2 class="text-3xl font-semibold text-gray-800 border-b-2 border-green-500 pb-2 mb-6">2. ✅ Evidencia de Pruebas y Validación</h2>
+      <p class="mb-6 text-gray-700">Esta sección contiene la evidencia gráfica y los logs que demuestran el correcto funcionamiento de la aplicación y sus componentes.</p>
+
+      <div class="space-y-8">
+        <div>
+          <h3 class="text-xl font-semibold text-gray-800 mb-2">2.1. Documentación con Swagger UI</h3>
+          <p class="text-gray-700 mb-4">La API del `employee-service` está documentada con Swagger. Puedes acceder a la interfaz interactiva para explorar y probar los endpoints en la siguiente URL:</p>
+          <div class="code-block bg-gray-100 text-blue-700">http://localhost:8080/swagger-ui/index.html</div>
+          <p class="text-sm text-gray-600 mt-4 italic">*Interfaz de Swagger UI para el servicio de empleados.*</p>
+          <img src="Captura de pantalla 2025-09-03 075135.png" alt="Interfaz de Swagger UI" class="mt-4 rounded-lg shadow-md border">
+        </div>
+
+        <div>
+          <h3 class="text-xl font-semibold text-gray-800 mb-2">2.2. Validación de Logs</h3>
+          <p class="text-gray-700 mb-4">Los logs confirman que la cabecera `Authorization` se reenvía correctamente desde el API Gateway hacia el `employee-service`.</p>
+          <div class="grid md:grid-cols-2 gap-6">
+            <div>
+              <h4 class="font-semibold text-gray-700">Log del API Gateway:</h4>
+              <p class="text-sm text-gray-600 mb-2 italic">*Muestra la recepción y reenvío de la cabecera.*</p>
+              <div class="code-block text-sm">
+                [Gateway] Request URI: http://localhost:8081/employees
+                [Gateway] Authorization header received: Basic dX...
+                [Gateway] Authorization header forwarded...
+              </div>
+            </div>
+            <div>
+              <h4 class="font-semibold text-gray-700">Log del Employee Service:</h4>
+              <p class="text-sm text-gray-600 mb-2 italic">*Confirma la recepción de la cabecera.*</p>
+              <div class="code-block text-sm">
+                Request Headers: host=localhost:8080, ...,
+                authorization=Basic dXNlcjpwYXNzd29yZA==, ...
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-xl font-semibold text-gray-800 mb-2">2.3. Pruebas Unitarias</h3>
+          <p class="text-gray-700 mb-4">La ejecución del pipeline de CI/CD o la construcción local con Maven corren las pruebas unitarias. Un `BUILD SUCCESS` confirma que todas las pruebas han pasado satisfactoriamente.</p>
+          <div class="code-block">mvn clean package</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="text-center pt-8 mt-12 border-t">
+    <p class="text-sm text-gray-500">Documento generado el 03 de Septiembre de 2025.</p>
+  </footer>
+
+</div>
+
+</body>
+</html>
